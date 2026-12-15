@@ -1,0 +1,25 @@
+{
+  "name": "dawn",
+  "description": "Plugin Claude Code của Dawn cho công việc theme FoxEcom.",
+  "owner": {
+    "name": "Dawn"
+  },
+  "plugins": [
+    {
+      "name": "brief-designer",
+      "source": {
+        "source": "github",
+        "repo": "phamduc-is/brief-designer"
+      },
+      "description": "Dựng hoặc cập nhật Claude Design review canvas cho một brief theme FoxEcom (§0–§9), trong một subagent context nhỏ."
+    },
+    {
+      "name": "notion-kit",
+      "source": {
+        "source": "github",
+        "repo": "phamduc-is/notion-kit"
+      },
+      "description": "Lưu hội thoại và bài học sửa bug lên Notion thành checklist, bằng sub agent chỉ đọc đúng phạm vi dev chỉ định."
+    }
+  ]
+}

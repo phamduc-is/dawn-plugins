@@ -1,0 +1,11 @@
+{
+  "coreVersion": "0.10.0",
+  "themes": {
+    "motrix": { "specs": "specs/motrix", "profile": "themes/motrix.md" }
+  },
+  "coreSpecs": "specs/core",
+  "worktreeGlobs": [".claude/worktrees/*", ".worktrees/*"],
+  "profile": "profile.md",
+  "language": "vi",
+  "canvasLinks": "sidecar"
+}

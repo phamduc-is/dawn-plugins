@@ -7,8 +7,8 @@
     {
       "name": "brief-designer",
       "source": "./",
-      "description": "Claude Design review canvas for design-to-brief briefs (Composition + Settings artboards), built in a subagent.",
-      "version": "0.9.0"
+      "description": "Claude Design review canvas for FoxEcom theme briefs (§0–§9 unit specs): core agent + per-repo child profile, built in a subagent.",
+      "version": "0.10.0"
     }
   ]
 }

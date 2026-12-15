@@ -1,7 +1,7 @@
 {
   "name": "brief-designer",
-  "description": "Build or update a Claude Design review canvas (Composition + Settings artboards) for ONE design-to-brief brief, in a small fresh subagent context instead of the large main session. Dev-triggered only.",
-  "version": "0.9.0",
+  "description": "Build or update a Claude Design review canvas (Composition + Settings artboards) for ONE FoxEcom theme brief (specs/…/B5-….md), in a small fresh subagent context. Core here; each theme repo gets a child profile via /brief-designer:fork. Dev-triggered only.",
+  "version": "0.10.0",
   "author": {
     "name": "FoxEcom"
   },

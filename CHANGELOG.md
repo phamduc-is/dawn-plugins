@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.10.0 — 2026-12-01
+
+Theo format brief mới của theme plugin (0.43: Nhìn nhanh, Figma 1440/1200/375, §0–§9, Phụ lục A/B), và tách **core / child**.
+
+- Core / child: plugin là core; mỗi repo `foxtheme-*` có child **local** ở `~/.claude/brief-designer/children/<repo>/` (`config.json`, `profile.md`, `themes/<theme>.md`, `canvases.json`) — không nằm trong repo, không bị push; `--in-repo` nếu team muốn commit. Thứ tự thắng: theme profile > repo profile > core. Skill mới `/brief-designer:fork` tạo / refresh child từ code của repo. Template ở `templates/child/`.
+- Repo nhiều theme (`foxtheme-core`): config `themes` + `coreSpecs`, gọi `motrix/B10`, foundation tìm trong theme rồi `specs/core`; badge `C` cho phần dùng lại từ Core folder, `⚠` khi brief sửa file core.
+- Agent: bảng ánh xạ từng phần của brief sang canvas; frame theo viewport Figma 1440 / 1200 / 375 (+ 900 `≈` khi §3 có cột 768–1023 khác); D-n `Decided:` chỉ vẽ phương án chọn, D-n mở vẽ các phương án + `★ đề xuất`; state «chưa có trong design» vẽ khung nét đứt từ §4; `⚠️ STOP` ở §7 thành badge; Composition dùng nội dung demo, Settings dùng mặc định schema (`mặc định · demo` khi khác); chip `mới` / `cũ` cho setting. Thêm `model: sonnet` (hook `require-agent-model` ở repo foxtheme-* không chặn nữa). Return thêm dòng `open`.
+- Skill `brief-design` nhận **link GitHub của spec làm cách gọi mặc định**: tách ref (cả branch có `/`) + path, lấy brief và foundation đúng ref bằng `git show` vào cache của child, báo khi bản local khác GitHub.
+- Skill `brief-design`: tìm brief theo mã unit (`B5`, `F1`), tên hoặc path, trong `specsDirs` và worktree (`.claude/worktrees/*`, `.worktrees/*`); tự truyền foundation từ dòng «Phụ thuộc · chặn»; URL canvas lưu ở `canvases.json` của child thay vì sửa brief (brief là file sống có `spec.py lint` và §9).
+- Bỏ `templates/brief-designer.json`; config cũ `.claude/brief-designer.json` vẫn đọc được.
+
 ## 0.9.0 — 2026-11-12
 
 Bản đóng gói đầu tiên, tách từ bản local-only trong `fox-foxtheme-base-v1`.

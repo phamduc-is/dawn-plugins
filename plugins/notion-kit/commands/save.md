@@ -1,5 +1,5 @@
 ---
-description: Lưu nội dung hội thoại lên Notion bằng sub agent notion-saver. Gõ yêu cầu tự do, ví dụ "đọc 2 cuộc trò chuyện gần nhất, tóm tắt quyết định lên page Dev log"
+description: Lưu nội dung hội thoại lên Notion bằng sub agent notion-saver. Gõ yêu cầu tự do, ví dụ "đọc 2 cuộc trò chuyện gần nhất, lưu phần prompt caching". Không nêu nơi lưu thì ghi vào folder cha đã cấu hình, mỗi đầu mục một page con
 argument-hint: <phạm vi hội thoại> + <việc cần làm trên Notion>
 ---
 

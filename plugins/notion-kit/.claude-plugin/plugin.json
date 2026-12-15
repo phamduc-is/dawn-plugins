@@ -1,7 +1,7 @@
 {
   "name": "notion-kit",
   "description": "Lưu nội dung hội thoại Claude Code lên Notion bằng sub agent: lưu tự do (notion-saver) và tổng hợp bài học sau khi sửa bug thành checklist có checkbox, chung ở page gốc, riêng theo section (notion-lessons). Chỉ đọc đúng các lượt hội thoại dev chỉ định.",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "author": {
     "name": "Dawn"
   },

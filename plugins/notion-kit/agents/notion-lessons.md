@@ -66,7 +66,7 @@ Hỏi: nguyên nhân gốc này có thể xảy ra lại ở **section khác, t�
 
 Các tool Notion có thể là deferred; nếu gọi báo thiếu schema, nạp bằng `ToolSearch` với `select:<tên tool>`.
 
-1. Đọc `~/.claude/notion-kit/config.json` (nếu có). Khoá `root_page_url` là page gốc. Fetch nó để chắc còn tồn tại và chưa vào Trash.
+1. Đọc `~/.claude/notion-kit/config.json` (nếu có). Khoá `lessons.root_page_url` là page gốc (file cũ có thể chỉ có `root_page_url` ở cấp ngoài cùng: dùng nó nếu thiếu `lessons.root_page_url`). Fetch page đó để chắc còn tồn tại và chưa vào Trash. Page gốc có thể mang tên khác "Checklist kinh nghiệm" (ví dụ `FOX_[Experience] Dev Theme`): dùng đúng page đã cấu hình, không đổi tên, không tạo page gốc mới.
 2. Chưa có config: dùng `notion-search` tìm page có tiêu đề đúng là **Checklist kinh nghiệm**. Có thì dùng nó. Có nhiều page trùng tiêu đề thì dừng và hỏi dev.
 3. Vẫn không có: tạo mới bằng `notion-create-pages` với `creation_mode: "draft"` (private, cấp workspace), tiêu đề `Checklist kinh nghiệm`, nội dung khởi tạo:
 
@@ -84,9 +84,9 @@ Mỗi mục là một lỗi đã từng gặp và đã sửa. Khi làm lại tas
 ## Checklist riêng theo section / tính năng
 ```
 
-4. Sau khi tạo hoặc tìm được, ghi lại URL vào `~/.claude/notion-kit/config.json` dạng `{"root_page_url": "<url>"}` (tạo thư mục `~/.claude/notion-kit/` nếu chưa có; giữ các khoá khác nếu file đã có) để lần sau không phải tìm lại. Nói trong báo cáo rằng page gốc đang là private draft và dev có thể kéo nó tới chỗ muốn đặt; link không đổi khi di chuyển.
+4. Sau khi tạo hoặc tìm được ở bước 2–3, ghi lại URL vào `~/.claude/notion-kit/config.json` dạng `{"lessons": {"root_page_url": "<url>"}}` (tạo thư mục `~/.claude/notion-kit/` nếu chưa có; giữ các khoá khác nếu file đã có) để lần sau không phải tìm lại. Nói trong báo cáo rằng page gốc đang là private draft và dev có thể kéo nó tới chỗ muốn đặt; link không đổi khi di chuyển.
 
-Trước khi ghi, `notion-fetch` page gốc để biết các nhóm và các page con đang có.
+Trước khi ghi, `notion-fetch` page gốc để biết các nhóm và các page con đang có. Dùng đúng tên nhóm và tên tiêu đề `Checklist riêng theo section / tính năng` như trên page (chép từ kết quả fetch làm anchor); page gốc thiếu tiêu đề này thì thêm nó ở cuối trước khi tạo page con đầu tiên.
 
 ## Bước 5: Ghi
 
@@ -101,6 +101,7 @@ Trước khi ghi, `notion-fetch` page gốc để biết các nhóm và các pag
 	- Gặp ở: <key Jira / [PR](url)> · <ai phát hiện> · <YYYY-MM-DD>
 ```
 
+- Mục **dev tự rút ra** (dev nêu trong hội thoại, không có triệu chứng hay nguyên nhân cụ thể): **bỏ** các dòng `Triệu chứng` và `Nguyên nhân gốc` thay vì ghi "chưa chắc"; chỉ giữ dòng chính và `- Gặp ở: <nguồn> · dev tự rút ra · <ngày>`.
 - Dòng chính phải trả lời được bằng "đã kiểm tra / chưa" khi dev làm lại task. Viết như lệnh kiểm tra, không kể chuyện.
 - Các dòng con ngắn gọn. Chỉ ghi thứ có trong hội thoại. Chưa chắc thì ghi "chưa chắc".
 - **Không lưu bí mật** (token, key, password, cookie, nội dung `.env`); thay bằng `[đã ẩn]`.

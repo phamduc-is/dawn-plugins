@@ -6,8 +6,8 @@ Plugin Claude Code để lưu nội dung từ session lên Notion bằng sub age
 
 | Lệnh | Agent | Việc |
 |---|---|---|
-| `/notion-kit:save <yêu cầu>` | `notion-saver` (sonnet) | Lưu tự do: đọc phạm vi hội thoại dev nêu rồi tạo hoặc cập nhật page/database trên Notion |
-| `/notion-kit:last [N] [ghi chú]` | `notion-saver` | Lối tắt: tóm tắt N lượt gần nhất thành một page private draft |
+| `/notion-kit:save <yêu cầu>` | `notion-saver` (sonnet) | Đọc phạm vi hội thoại dev nêu, chia thành các đầu mục, mỗi đầu mục một page con trong folder cha (thêm vào page con cùng chủ đề nếu đã có). Dev chỉ nơi khác thì ghi vào đó |
+| `/notion-kit:last [N] [ghi chú]` | `notion-saver` | Lối tắt: lưu N lượt gần nhất theo đích mặc định |
 | `/notion-kit:lesson [section] [lượt] [ghi chú]` | `notion-lessons` (opus) | Sau khi sửa bug xong: rút bài học, đánh giá có lặp lại ở nơi khác không, ghi thành checklist có checkbox |
 
 Cũng gọi được bằng lời: "gọi notion-saver lưu 2 cuộc gần nhất lên Notion".
@@ -20,7 +20,21 @@ Cũng gọi được bằng lời: "gọi notion-saver lưu 2 cuộc gần nhấ
 - Bài học riêng một section hoặc tính năng: ghi ở page con tên `Section: <Tên>` hoặc `Tính năng: <Tên>`.
 - Mỗi mục là một checkbox chưa tick, kèm triệu chứng, nguyên nhân gốc, nguồn. Cùng nguyên nhân đã có thì thêm dòng "Gặp lại ở…" thay vì tạo mục trùng.
 - Chỉ ghi bug đã sửa và đã xác nhận. Agent không ghi đè, không xoá, không đổi tick cũ.
-- Lần chạy đầu nếu chưa có page gốc, agent tạo nó dạng private draft. Link lưu ở `~/.claude/notion-kit/config.json` (`root_page_url`). Đổi sang page khác bằng cách sửa giá trị này.
+- Page gốc lấy từ `lessons.root_page_url` trong config (xem phần Cấu hình). Chưa cấu hình thì agent tìm page tên "Checklist kinh nghiệm", không có thì tạo nó dạng private draft và lưu link vào config.
+
+## Cấu hình
+
+Mỗi người tự đặt đích lưu trong `~/.claude/notion-kit/config.json`:
+
+```json
+{
+  "saver": { "root_page_url": "<link page folder cha cho notion-saver>" },
+  "lessons": { "root_page_url": "<link page gốc checklist cho notion-lessons>" }
+}
+```
+
+- `saver.root_page_url`: folder cha. Mỗi đầu mục nội dung thành một page con; page con cùng chủ đề đã có thì thêm vào cuối, mỗi lần ghi là một khối `## <ngày> · <ý chính>`. Thiếu khoá này thì lưu thành private draft.
+- `lessons.root_page_url`: page gốc checklist (mục chung ghi thẳng vào đây, mục riêng thành page con theo section/tính năng).
 
 ## Yêu cầu
 

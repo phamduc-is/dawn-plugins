@@ -2,6 +2,16 @@
 
 Phiên bản là trường `version` trong `.claude-plugin/plugin.json`.
 
+## [0.2.0] - 2026-12-15
+
+Đích lưu cấu hình được cho từng agent, và `notion-saver` chia nội dung thành các page con theo đầu mục.
+
+### Changed
+
+- `notion-saver`: đọc `saver.root_page_url` trong `~/.claude/notion-kit/config.json` làm folder cha; nội dung đã đọc chia thành các đầu mục, mỗi đầu mục một page con (page con cùng chủ đề đã có thì thêm vào cuối, mỗi lần ghi một khối `## <ngày> · <ý chính>`). Dev chỉ nơi lưu khác thì ghi vào đó; không có cấu hình thì private draft như trước.
+- `notion-lessons`: page gốc đọc từ `lessons.root_page_url` (vẫn đọc khoá `root_page_url` cũ), dùng đúng page đã cấu hình dù tên khác "Checklist kinh nghiệm". Mục "dev tự rút ra" bỏ các dòng Triệu chứng / Nguyên nhân gốc khi không có thông tin.
+- `/notion-kit:save`, `/notion-kit:last`, README: theo đích mặc định mới.
+
 ## [0.1.1] - 2026-12-15
 
 ### Changed

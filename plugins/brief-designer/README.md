@@ -33,14 +33,14 @@ Canvas có 2 artboard bắt buộc:
 ## Cài đặt
 
 ```text
-/plugin marketplace add phamduc-is/brief-designer
-/plugin install brief-designer@brief-designer
+/plugin marketplace add phamduc-is/dawn-plugins
+/plugin install brief-designer@dawn
 ```
 
 Cập nhật lên version mới:
 
 ```text
-/plugin marketplace update brief-designer
+/plugin marketplace update dawn
 ```
 
 Dev local (sửa plugin rồi thử ngay, không cần push):

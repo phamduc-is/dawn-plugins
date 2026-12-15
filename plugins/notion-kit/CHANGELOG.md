@@ -1,6 +1,6 @@
 # Changelog
 
-Phiên bản là trường `version` trong `.claude-plugin/plugin.json` (giữ khớp với `marketplace.json`).
+Phiên bản là trường `version` trong `.claude-plugin/plugin.json`.
 
 ## [0.1.0] - 2026-12-15
 

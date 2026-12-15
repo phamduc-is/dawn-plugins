@@ -49,21 +49,21 @@ Nếu Notion MCP của bạn có tên khác (ví dụ cài qua connector), đổ
 
 ## Cài
 
-Cài qua marketplace `dawn` (repo private, cần quyền đọc cả `phamduc-is/dawn-plugins` lẫn `phamduc-is/notion-kit`):
+Cài qua marketplace `dawn` (repo private `phamduc-is/dawn-plugins`, plugin nằm ở `plugins/notion-kit`):
 
 ```
 /plugin marketplace add phamduc-is/dawn-plugins
 /plugin install notion-kit@dawn
 ```
 
-Cài từ thư mục local:
+Cài từ bản clone local của dawn-plugins:
 
 ```
-/plugin marketplace add /đường/dẫn/tới/notion-kit
-/plugin install notion-kit@notion-kit
+/plugin marketplace add /đường/dẫn/tới/dawn-plugins
+/plugin install notion-kit@dawn
 ```
 
-Chạy thử không cần cài: `claude --plugin-dir /đường/dẫn/tới/notion-kit`.
+Chạy thử không cần cài: `claude --plugin-dir /đường/dẫn/tới/dawn-plugins/plugins/notion-kit`.
 
 Sau khi cài hoặc cập nhật cần mở session mới (hoặc `/reload-plugins`) để lệnh và agent được nạp.
 

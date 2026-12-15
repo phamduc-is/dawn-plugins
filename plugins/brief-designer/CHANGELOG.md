@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.1 — 2026-12-15
+
+- Tác giả trong `plugin.json` đổi từ FoxEcom thành Dawn. Plugin chuyển vào marketplace `dawn` (`phamduc-is/dawn-plugins`, thư mục `plugins/brief-designer`).
+
 ## 0.10.0 — 2026-12-01
 
 Theo format brief mới của theme plugin (0.43: Nhìn nhanh, Figma 1440/1200/375, §0–§9, Phụ lục A/B), và tách **core / child**.

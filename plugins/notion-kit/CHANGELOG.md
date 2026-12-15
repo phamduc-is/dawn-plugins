@@ -2,6 +2,12 @@
 
 Phiên bản là trường `version` trong `.claude-plugin/plugin.json`.
 
+## [0.1.1] - 2026-12-15
+
+### Changed
+
+- Tác giả trong `plugin.json` đổi từ FoxEcom thành Dawn.
+
 ## [0.1.0] - 2026-12-15
 
 Bản đầu tiên.

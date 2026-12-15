@@ -1,0 +1,8 @@
+{
+  "coreVersion": "0.10.0",
+  "specsDirs": ["specs"],
+  "worktreeGlobs": [".claude/worktrees/*", ".worktrees/*"],
+  "profile": "profile.md",
+  "language": "vi",
+  "canvasLinks": "sidecar"
+}

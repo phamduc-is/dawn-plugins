@@ -14,6 +14,11 @@
       "name": "notion-kit",
       "source": "./plugins/notion-kit",
       "description": "Lưu hội thoại và bài học sửa bug lên Notion thành checklist, bằng sub agent chỉ đọc đúng phạm vi dev chỉ định."
+    },
+    {
+      "name": "theme-map",
+      "source": "./plugins/theme-map",
+      "description": "Dựng và cập nhật trang artifact giới thiệu một theme FoxEcom cho dev: cấu trúc, setting, JS, CSS, color scheme, đối chiếu marketing."
     }
   ]
 }

@@ -6,6 +6,7 @@ Marketplace `dawn`: các plugin Claude Code của Dawn cho công việc theme Fo
 |---|---|---|
 | `brief-designer` | [`plugins/brief-designer`](plugins/brief-designer) | Claude Design review canvas cho brief theme FoxEcom |
 | `notion-kit` | [`plugins/notion-kit`](plugins/notion-kit) | Lưu hội thoại và bài học sửa bug lên Notion thành checklist |
+| `theme-map` | [`plugins/theme-map`](plugins/theme-map) | Trang artifact giới thiệu từng theme FoxEcom cho dev |
 
 ## Cài
 
@@ -13,6 +14,7 @@ Marketplace `dawn`: các plugin Claude Code của Dawn cho công việc theme Fo
 /plugin marketplace add phamduc-is/dawn-plugins
 /plugin install brief-designer@dawn
 /plugin install notion-kit@dawn
+/plugin install theme-map@dawn
 ```
 
 Repo private: người cài cần quyền đọc repo này và máy phải clone được repo private (ví dụ đã `gh auth login`). Tự cập nhật chạy nền với repo private cần biến môi trường `GITHUB_TOKEN` hoặc `GH_TOKEN`; không có thì cập nhật bằng tay:

@@ -1,0 +1,9 @@
+{
+  "name": "theme-map",
+  "description": "Đọc code của một theme FoxEcom và dựng (hoặc cập nhật) trang artifact giới thiệu theme cho dev: cấu trúc, section, block, snippet kèm setting, JS, CSS global, color scheme, theme settings, đối chiếu marketing. Giao diện hợp tệp khách hàng từng theme.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Dawn"
+  },
+  "keywords": ["shopify", "theme", "documentation", "artifact"]
+}

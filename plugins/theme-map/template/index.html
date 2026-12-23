@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%%TITLE%%</title>
+<meta name="claude:search" content="%%SEARCH%%">
+%%FONT_LINKS%%
+<style>
+:root{color-scheme:light dark;%%VARS%%}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fd);font-weight:var(--fw);line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5vw,54px);text-wrap:balance}
+h2{font-size:24px}
+h3{font-size:20px;margin:28px 0 10px}
+a{color:var(--hotink)}
+code{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{max-width:68ch;color:var(--soft);margin:8px 0 0}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero-stack .hero-in{grid-template-columns:minmax(0,1fr)}
+@media(max-width:860px){.hero-in{grid-template-columns:minmax(0,1fr)}}
+.art svg{width:100%;height:auto;display:block}
+.ver{display:inline-block;background:var(--hot);color:var(--onhot);font-weight:600;padding:4px 12px;border-radius:var(--rp);margin-bottom:14px;font-size:14px}
+.for{margin:12px 0 0;font-weight:600}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:14px;margin-top:24px}
+.figs b{display:block;font:600 34px/1 var(--fd);font-variant-numeric:tabular-nums}
+.figs span{font-size:14px;color:var(--soft)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:14px;margin-top:16px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;display:grid;gap:6px;align-content:start;min-height:44px}
+.tile:hover{border-color:var(--hot)}
+.tile:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.tile b{font:600 20px/1.15 var(--fd)}.tile span{font-size:14px;color:var(--soft)}
+.tile em{font-style:normal;font:600 26px/1 var(--fd);color:var(--hotink)}
+dialog.pop{border:0;padding:0;width:min(1180px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);border-radius:var(--r);background:var(--bg);color:var(--ink);box-shadow:0 24px 80px rgb(0 0 0/.35)}
+dialog.pop::backdrop{background:rgb(0 0 0/.55)}
+dialog.pop[open]{display:flex;flex-direction:column}
+.ph{display:flex;align-items:center;gap:12px;padding:10px 10px 10px clamp(16px,3vw,28px);background:var(--ink);color:var(--bg)}
+.ph h2{font-size:clamp(20px,2.6vw,28px);flex:1}
+.ph button{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:var(--rp);font-size:28px;line-height:1}
+.ph button:hover,.ph button:focus-visible{background:var(--hot);color:var(--onhot)}
+.pb{overflow-y:auto;padding:clamp(16px,3vw,28px);overscroll-behavior:contain}
+.pb>.lead:first-child{margin-top:0}
+body:has(dialog[open]){overflow:hidden}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+input[type=search],select{font:16px var(--fb);padding:10px 14px;border:1px solid var(--line);border-radius:var(--rs);background:var(--card);color:var(--ink);min-height:44px}
+input[type=search]{flex:1 1 260px}
+.count,.note{color:var(--soft);font-size:14px}
+.list{display:grid;gap:8px}
+details.it{background:var(--card);border:1px solid var(--line);border-radius:var(--rs)}
+details.it>summary{cursor:pointer;list-style:none;padding:12px 16px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;min-height:44px}
+details.it>summary::-webkit-details-marker{display:none}
+details.it>summary::before{content:"+";font-weight:600;color:var(--hotink);width:12px}
+details.it[open]>summary::before{content:"–"}
+.nm{font-weight:600}.fl{color:var(--soft);font-size:13px;overflow-wrap:anywhere}.full{flex-basis:100%}
+.tag{font-size:12px;padding:2px 8px;border-radius:var(--rp);border:1px solid var(--line);color:var(--soft);overflow-wrap:anywhere}
+.tag.hot{border-color:var(--hot);color:var(--hotink)}
+.body{padding:4px 16px 16px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 20px;font-size:14px;margin-bottom:10px}
+.meta div{overflow-wrap:anywhere}.meta b{display:block;font-size:12px;color:var(--soft);font-weight:500}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{min-width:150px}
+th{font-weight:600;font-size:13px;color:var(--soft)}
+tr.hd td{font-weight:600;color:var(--hotink);padding-top:12px}tr.pg td{color:var(--soft)}
+.sb{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+.sb h4{margin:0 0 6px;font:600 15px var(--fd)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:14px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rs);padding:16px 18px}
+.card h4{margin:0 0 6px;font:600 17px var(--fd)}.card p{margin:4px 0;font-size:15px}
+.bp{display:grid;gap:6px;margin:10px 0}
+.bp div{display:grid;grid-template-columns:44px minmax(0,1fr) 62px;align-items:center;gap:10px;font-size:14px}
+.bp i{display:block;height:14px;background:var(--hot);border-radius:4px}
+.sw{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.nw{white-space:nowrap}
+.lead+.scroll,.lead+.gen>.scroll{margin-top:20px}
+.chip{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--line);vertical-align:-2px;margin-right:6px}
+.st{font-size:12px;font-weight:600;padding:3px 9px;border-radius:var(--rp);white-space:nowrap}
+.st.ok{background:light-dark(#d5f2e3,#114a33);color:light-dark(#0b5c38,#9fe6c2)}
+.st.pa{background:light-dark(#fff0c2,#4a3d0c);color:light-dark(#6b5200,#f3d77a)}
+.st.no{background:light-dark(#ffd9d6,#5a1a17);color:light-dark(#8f1a12,#ffb4ad)}
+.st.uv{background:var(--card);color:var(--soft);border:1px solid var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px;margin:14px 0}
+footer{background:var(--ink);color:var(--bg)}footer p{margin:0;font-size:14px}
+@media(max-width:600px){dialog.pop{width:100vw;max-height:100dvh;height:100dvh;border-radius:0}table{font-size:13px}}
+%%CSS%%
+</style>
+</head>
+<body>
+<header class="band hero hero-%%HERO%%"><div class="wrap hero-in">
+<div><span class="ver">Version %%VERSION%%</span><h1>%%TITLE%%</h1><p class="for">%%FOR%%</p><div class="lead">%%LEAD%%</div><div class="figs" id="figs"></div></div>
+<div class="art">%%ART%%</div>
+</div></header>
+<section class="band" style="padding-top:0"><div class="wrap"><h2>Mở từng mục</h2><div class="tiles" id="tiles"></div></div></section>
+<div id="pops"></div>
+<footer class="band"><div class="wrap"><p>Đọc từ repo %%REPO%%, nhánh main, commit %%COMMIT%% (%%DATE%%).</p></div></footer>
+<script id="content" type="application/json">%%CONTENT%%</script>
+<script>
+{
+const K=JSON.parse(document.getElementById('content').textContent);
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tags=(a,cls='')=>(a||[]).map(x=>`<span class="tag ${cls}">${esc(x)}</span>`).join('');
+const tbl=(h,rows)=>`<div class="scroll"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+const list=a=>esc((a||[]).join(', '));
+const range=x=>x.o?esc(x.o.join(' · ')):esc(x.r||'');
+const dflt=x=>x.d===undefined?'':`<code>${esc(x.d)}</code>`;
+const setTable=s=>!s||!s.length?'<p class="note">Không có setting.</p>':tbl(['id','Loại','Label','Mặc định','Tùy chọn / khoảng'],s.map(x=>x.k?`<tr class="${x.k=='header'?'hd':'pg'}"><td colspan="5">${esc(x.l)}</td></tr>`:`<tr><td><code>${esc(x.id)}</code>${x.v?' <span class="tag" title="có visible_if">điều kiện</span>':''}</td><td>${esc(x.t)}</td><td>${esc(x.l)}</td><td>${dflt(x)}</td><td>${range(x)}</td></tr>`));
+const cnt=s=>(s||[]).filter(x=>!x.k).length;
+const meta=p=>`<div class="meta">${p.filter(x=>x[1]).map(([k,v])=>`<div><b>${k}</b>${v}</div>`).join('')}</div>`;
+const core=x=>x.from=='core'?'<span class="tag hot">core/</span>':'';
+const txt=s=>s.map(x=>(x.id||'')+' '+(x.l||'')).join(' ');
+
+/* danh sách có tìm kiếm: rows -> <details>, nội dung chỉ vẽ khi mở */
+function finder(box,o){
+  box.innerHTML=`<div class="bar"><input type="search" placeholder="${o.ph}" aria-label="${o.ph}">${o.opts?`<select aria-label="Lọc">${o.opts.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select>`:''}<span class="count"></span></div><div class="list"></div>`;
+  const q=box.querySelector('input'),f=box.querySelector('select'),L=box.querySelector('.list'),T=o.rows.map(r=>o.text(r).toLowerCase());
+  const draw=()=>{const s=q.value.trim().toLowerCase(),v=f?.value||'';let r=o.rows.map((x,i)=>i).filter(i=>(!s||T[i].includes(s))&&(!v||!o.filter||o.filter(o.rows[i],v)));if(o.sort)r=o.sort(r,v);
+    box.querySelector('.count').textContent=`${r.length} / ${o.rows.length}`;
+    L.innerHTML=r.length?r.map(i=>`<details class="it" data-i="${i}"><summary>${o.head(o.rows[i])}</summary><div class="body"></div></details>`).join(''):'<p class="note">Không có mục nào khớp.</p>'};
+  L.addEventListener('toggle',e=>{const d=e.target;if(d.open&&!d.dataset.r){d.dataset.r=1;d.querySelector('.body').innerHTML=o.body(o.rows[+d.dataset.i])}},true);
+  q.oninput=draw;if(f)f.onchange=draw;draw();
+}
+/* bảng có tìm kiếm */
+function grid(box,ph,h,rows,text,row){
+  box.innerHTML=`<div class="bar"><input type="search" placeholder="${ph}" aria-label="${ph}"><span class="count"></span></div><div class="t"></div>`;
+  const q=box.querySelector('input'),draw=()=>{const s=q.value.trim().toLowerCase(),r=rows.filter(x=>!s||text(x).toLowerCase().includes(s));box.querySelector('.count').textContent=`${r.length} / ${rows.length}`;box.querySelector('.t').innerHTML=tbl(h,r.map(row))};
+  q.oninput=draw;draw();
+}
+const G={'core':'Core của theme','core-shared':'Core dùng chung (core/)','lib':'Thư viện','shared':'Module dùng chung','page':'Theo trang','dev':'Dev: section/block'};
+const ORD=Object.keys(G);
+const R={
+structure(b,D){const c=D.counts,ro=K.dirs||{};
+  const rows=[['sections',c.sections+(c.section_groups?` + ${c.section_groups} group JSON`:'')],['blocks',c.blocks],['snippets',c.snippets],['templates',c.templates],['layout',c.layout],['config',c.config],['locales',c.locales],['listings',c.listings],['src/js',c.js],['src/scss',c.scss]].filter(r=>r[1]);
+  for(const d in ro)if(!rows.some(r=>r[0]==d))rows.push([d,'—']);
+  b.innerHTML=tbl(['Thư mục','Số file','Vai trò'],rows.map(([d,n])=>`<tr><td><code>${d}/</code></td><td>${n}</td><td>${ro[d]||''}</td></tr>`))},
+sections(b,D){const O=[['','Tất cả'],['theme','Nhận @theme'],['ref','Dùng theme block cụ thể'],['sb','Có section block'],['app','Nhận app block'],['main','main-* (trang)']];if(D.meta.core)O.push(['core','Từ core/']);
+  finder(b,{ph:'Tìm section, setting id, label…',rows:D.sections,opts:O,
+  text:s=>[s.file,s.name,txt(s.s),...s.blocks.map(x=>x.type+' '+x.name),...s.refs,...s.static].join(' '),
+  filter:(s,v)=>v=='theme'?s.theme:v=='ref'?s.refs.length+s.static.length:v=='sb'?s.blocks.length:v=='app'?s.app:v=='core'?s.from=='core':s.file.startsWith('main-'),
+  head:s=>`<span class="nm">${esc(s.name||s.file)}</span><code class="fl">sections/${esc(s.file)}.liquid</code><span class="tag">${cnt(s.s)} setting</span>${s.blocks.length?`<span class="tag">${s.blocks.length} section block</span>`:''}${s.theme?'<span class="tag hot">@theme</span>':''}${s.refs.length?`<span class="tag hot">${s.refs.length} theme block chỉ định</span>`:''}${s.static.length?`<span class="tag">${s.static.length} block tĩnh</span>`:''}${s.app?'<span class="tag">@app</span>':''}${core(s)}${s.bad?'<span class="tag hot">schema không đọc được</span>':''}`,
+  body:s=>meta([['Template dùng',list(s.tpl)||'—'],['Preset',s.presets||'0 (chỉ qua template/group)'],['Nhóm trong editor',list(s.cat)],['Theme block chỉ định',list(s.refs)],['Block tĩnh',list(s.static)],['CSS/JS tải',list(s.assets)],['Snippet render',list(s.render)],['Custom element',list(s.el)],['Giới hạn block',s.max],['Bật/tắt ở',s.en||s.dis?esc(JSON.stringify(s.en||s.dis)):''],['Số dòng',s.lines]])+setTable(s.s)+s.blocks.map(x=>`<div class="sb"><h4>Block <code>${esc(x.type)}</code> · ${esc(x.name)}${x.limit?` · tối đa ${x.limit}`:''}</h4>${setTable(x.s)}</div>`).join('')})},
+blocks(b,D){finder(b,{ph:'Tìm block, setting…',rows:D.blocks,opts:[['','Tất cả'],['pub','Công khai'],['priv','Private (_)']],
+  text:x=>[x.file,x.name,txt(x.s),...x.parents].join(' '),filter:(x,v)=>(v=='priv')==x.private,
+  head:x=>`<span class="nm">${esc(x.name||x.file)}</span><code class="fl">blocks/${esc(x.file)}.liquid</code><span class="tag ${x.private?'':'hot'}">${x.private?'private':'công khai'}</span><span class="tag">${cnt(x.s)} setting</span>${x.children.length?`<span class="tag">nhận ${x.children.length} loại block con</span>`:''}${core(x)}`,
+  body:x=>meta([['Được chỉ định trong',list(x.parents)||(x.private?'—':'nơi nào nhận @theme')],['Block con nhận',list(x.children)],['Block tĩnh',list(x.static)],['Preset',x.presets],['CSS/JS tải',list(x.assets)],['Snippet render',list(x.render)],['Custom element',list(x.el)],['Số dòng',x.lines]])+setTable(x.s)})},
+'section-blocks'(b,D){const X=D.sections.flatMap(s=>s.blocks.map(x=>({...x,sec:s.file,sn:s.name})));
+  finder(b,{ph:'Tìm block type, section…',rows:X,text:x=>[x.type,x.name,x.sec,x.sn,txt(x.s)].join(' '),head:x=>`<span class="nm">${esc(x.name||x.type)}</span><code class="fl">${esc(x.type)}</code><span class="tag">trong ${esc(x.sn||x.sec)}</span><span class="tag">${cnt(x.s)} setting</span>`,body:x=>setTable(x.s)})},
+snippets(b,D){const O=[['','Dùng nhiều nhất'],['az','Theo tên']];if(D.meta.core)O.push(['core','Từ core/']);
+  finder(b,{ph:'Tìm snippet, tham số…',rows:D.snippets,opts:O,text:n=>[n.file,n.desc,...n.p.map(p=>p.n)].join(' '),filter:(n,v)=>v!='core'||n.from=='core',
+  sort:(r,v)=>v=='az'?r:r.sort((x,y)=>D.snippets[y].users-D.snippets[x].users),
+  head:n=>`<span class="nm">${esc(n.file)}</span><span class="tag ${n.users>=10?'hot':''}">${n.users} nơi dùng</span>${n.p.length?`<span class="tag">${n.p.length} tham số</span>`:''}${core(n)}${n.desc?`<span class="fl full">${esc(n.desc)}</span>`:''}`,
+  body:n=>meta([['Được render bởi',n.ub.length?list(n.ub)+(n.users>n.ub.length?` … (+${n.users-n.ub.length})`:''):'—'],['CSS/JS tải',list(n.assets)],['Custom element',list(n.el)],['Số dòng',n.lines]])+(n.p.length?tbl(['Tham số','Kiểu','Mô tả'],n.p.map(p=>`<tr><td><code>${esc(p.n)}</code></td><td>${esc(p.t)}</td><td>${esc(p.d)}</td></tr>`)):'<p class="note">Không có comment mô tả tham số.</p>')})},
+js(b,D){const J=[...D.js].sort((x,y)=>ORD.indexOf(x.g)-ORD.indexOf(y.g)||x.f.localeCompare(y.f)),LD={always:'layout, mọi trang',cond:'layout, có điều kiện',import:'được file core import'};
+  grid(b,'Tìm file JS, custom element…',['File','Nhóm','Dòng','Custom element / API','Được tải bởi'],J,j=>[j.f,G[j.g],...j.el,...j.ft,...j.by].join(' '),
+  j=>`<tr><td><code>${esc(j.f)}</code></td><td>${j.g=='dev'?G[j.g]:`<b>${G[j.g]}</b>`}</td><td>${j.lines}</td><td>${j.g=='dev'?'':esc([...j.el.map(e=>'<'+e+'>'),...j.ft.map(x=>'FoxTheme.'+x)].join(' '))}</td><td>${[LD[j.load],j.load?'':list(j.by),j.impn&&!j.load?`import bởi ${j.impn} file`:'',j.twin?`trùng tên ${esc(j.twin)}`:''].filter(Boolean).join('; ')||'—'}</td></tr>`)},
+css(b,D){const m=Math.max(1,...D.bp.map(x=>x[1]));
+  b.innerHTML=`<h3>Breakpoint (min-width)</h3><div class="bp">${D.bp.map(([n,w])=>`<div><code>${n}</code><i style="width:${w/m*100}%"></i><span>${w}px</span></div>`).join('')}</div><h3>Biến CSS và setting điều khiển</h3><p class="note">Biến được sinh trong Liquid từ theme settings. Biến màu của từng scheme nằm ở mục color scheme.</p><div id="cv"></div><h3>Mọi file SCSS</h3><div id="cf"></div>`;
+  const L=Object.fromEntries(D.ts.flatMap(g=>(g.s||[]).filter(x=>x.id).map(x=>[x.id,g.g+' → '+x.l])));
+  grid($('cv'),'Tìm biến CSS, setting…',['Biến CSS','Setting','Trong Theme settings'],D.cssvars,c=>c.v+' '+c.s.join(' ')+' '+c.s.map(i=>L[i]).join(' '),c=>`<tr><td><code>${esc(c.v)}</code></td><td><code>${list(c.s)}</code></td><td>${esc(c.s.map(i=>L[i]).join('; '))}</td></tr>`);
+  grid($('cf'),'Tìm file SCSS…',['File','Dòng','Được tải bởi'],D.scss,c=>c.f,c=>`<tr><td><code>${esc(c.f)}</code></td><td>${c.lines}</td><td>${c.by.length?list(c.by):c.f.split('/').pop().startsWith('_')?'partial, gộp qua file khác':'—'}</td></tr>`)},
+'theme-settings'(b,D){const S=D.ts.filter(g=>g.s);
+  finder(b,{ph:'Tìm setting id, label, file…',rows:S,text:g=>[g.g,...g.s.map(x=>[x.id,x.l,...(x.u||[])].join(' '))].join(' '),
+  head:g=>{const i=g.s.filter(x=>x.id),d=i.filter(x=>D.unread.includes(x.id)).length;return `<span class="nm">${esc(g.g)}</span><span class="tag">${i.length} setting</span>${d?`<span class="tag hot">${d} không thấy nơi đọc</span>`:''}<span class="fl full">${list(i.map(x=>x.id))}</span>`},
+  body:g=>tbl(['id','Loại','Label','Mặc định','Tùy chọn / khoảng','Đọc ở'],g.s.map(x=>x.k?`<tr class="${x.k=='header'?'hd':'pg'}"><td colspan="6">${esc(x.l)}</td></tr>`:`<tr><td><code>${esc(x.id)}</code></td><td>${esc(x.t)}</td><td>${esc(x.l)}</td><td>${dflt(x)}</td><td>${range(x)}</td><td>${x.t=='color_scheme_group'?'xem mục color scheme':x.u.length?esc(x.u.slice(0,6).join(', '))+(x.u.length>6?` … (+${x.u.length-6})`:'')+(x.dyn?' (đọc động)':''):'<span class="tag hot">không thấy nơi đọc</span>'}</td></tr>`))})},
+'color-scheme'(b,D){const hex=d=>/^#[0-9a-f]{3,8}$/i.test(d||'');
+  b.innerHTML=tbl(['Nhóm','Trường','Label','Mặc định','Biến CSS sinh ra'],D.scheme.fields.map(f=>`<tr><td>${esc(f.g)}</td><td><code>${esc(f.id)}</code></td><td>${esc(f.l)}</td><td class="nw">${f.d?`${hex(f.d)?`<i class="chip" style="background:${f.d}"></i>`:''}<code>${esc(f.d)}</code>`:'—'}</td><td><code>${list(f.vars)||'—'}</code></td></tr>`))},
+marketing(b){const m=K.marketing,N={ok:'Khớp',pa:'Một phần',no:'Lệch',uv:'Không kiểm chứng'},c=k=>m.rows.filter(r=>r.status==k).length;
+  b.innerHTML=`<div class="legend">${Object.entries(N).filter(([k])=>c(k)).map(([k,l])=>`<span><span class="st ${k}">${l}</span> ${c(k)}</span>`).join('')}<span>trên ${m.rows.length} mục site nêu</span></div>`+tbl(['Site nói','Trạng thái','Code thực tế','File'],m.rows.map(r=>`<tr><td>${esc(r.claim)}</td><td><span class="st ${r.status}">${N[r.status]}</span></td><td>${esc(r.code)}</td><td><code>${esc((r.files||[]).join(', '))||'—'}</code></td></tr>`))+(m.extra?.length?`<h3>Có trong code nhưng site chưa nhắc</h3><div class="sw">${tags(m.extra)}</div>`:'')},
+html(){}
+};
+$('pops').innerHTML=K.popups.map(p=>`<dialog class="pop" id="${p.id}" aria-labelledby="${p.id}-t"><div class="ph"><h2 id="${p.id}-t">${p.title}</h2><button type="button" data-close aria-label="Đóng">×</button></div><div class="pb">${p.lead?`<div class="lead">${p.lead}</div>`:''}${p.before||''}<div class="gen" id="gen-${p.kind=='html'?p.id:p.kind}" data-kind="${p.kind}"></div>${p.after||''}</div></dialog>`).join('');
+$('tiles').innerHTML=K.popups.map(p=>`<button class="tile" type="button" data-open="${p.id}">${p.figure?`<em>${esc(p.figure)}</em>`:''}<b>${p.title}</b><span>${p.sub||''}</span></button>`).join('');
+$('figs').innerHTML=K.figs.map(([n,l])=>`<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('');
+let D=null;const drawn=new Set;
+const fill=d=>{const g=d.querySelector('.gen');if(!D||drawn.has(d.id))return;drawn.add(d.id);R[g.dataset.kind](g,D)};
+const open=id=>{const d=$(id);if(d?.tagName!='DIALOG')return;document.querySelectorAll('dialog[open]').forEach(x=>x!==d&&x.close());fill(d);if(!d.open)d.showModal();d.querySelector('.pb').scrollTop=0;if(location.hash!='#'+id)history.replaceState(null,'','#'+id)};
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)return open(o.dataset.open);if(e.target.closest('[data-close]'))return e.target.closest('dialog').close();const a=e.target.closest('a[href^="#"]');if(a&&$(a.hash.slice(1))?.tagName=='DIALOG'){e.preventDefault();open(a.hash.slice(1))}});
+document.querySelectorAll('dialog').forEach(d=>{d.addEventListener('close',()=>{if(location.hash=='#'+d.id)history.replaceState(null,'',location.pathname+location.search)});d.addEventListener('click',e=>{if(e.target===d)d.close()})});
+const route=()=>{const i=location.hash.slice(1);if(i)open(i)};addEventListener('hashchange',route);
+fetch('data.json').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(x=>{D=x;document.querySelectorAll('dialog[open]').forEach(fill);route()}).catch(e=>{document.querySelectorAll('.gen').forEach(g=>{if(g.dataset.kind!='html')g.innerHTML='<p class="note">Không tải được data.json: '+esc(e.message)+'</p>'})});
+/* người xem xuất Markdown: đưa đủ danh sách, không chỉ phần đang vẽ */
+addEventListener('claude:export',e=>{if(!D)return;const j=a=>(a||[]).join(', '),ids=s=>j(s.filter(x=>x.id).map(x=>x.id)),put=(k,r)=>{if($('gen-'+k)&&r.length)e.detail.setRows('#gen-'+k,r)};
+  put('sections',D.sections.map(s=>({Section:s.name||s.file,File:s.file,Settings:ids(s.s),'Section blocks':j(s.blocks.map(b=>b.type)),'Theme blocks':j([...(s.theme?['@theme']:[]),...s.refs,...s.static])})));
+  put('blocks',D.blocks.map(b=>({Block:b.name||b.file,File:b.file,Private:b.private?'yes':'no',Settings:ids(b.s),'Used in':j(b.parents)})));
+  put('section-blocks',D.sections.flatMap(s=>s.blocks.map(b=>({Type:b.type,Name:b.name,Section:s.file,Settings:ids(b.s)}))));
+  put('snippets',D.snippets.map(n=>({Snippet:n.file,Description:n.desc,Params:j(n.p.map(p=>p.n)),Uses:String(n.users)})));
+  put('theme-settings',D.ts.filter(g=>g.s).flatMap(g=>g.s.filter(x=>x.id).map(x=>({Group:g.g,Id:x.id,Type:x.t,Label:x.l,Default:String(x.d??''),'Read in':j(x.u)}))));
+  put('js',D.js.map(x=>({File:x.f,Group:G[x.g],Lines:String(x.lines),'Loaded by':j(x.by)})))});
+/* dùng khi kiểm tra trang: mở mọi popup, trả về lỗi */
+window.__check=async()=>{const out=[];for(let i=0;i<50&&!D;i++)await new Promise(r=>setTimeout(r,100));for(const p of K.popups){try{open(p.id);const d=$(p.id),g=d.querySelector('.gen'),b=d.querySelector('.pb'),f=d.querySelector('details.it');if(f){f.open=true;await new Promise(r=>setTimeout(r,60));if(!f.querySelector('.body').innerHTML)out.push(p.id+': mở mục đầu không có nội dung')}if(p.kind!='html'&&!g.innerText.trim())out.push(p.id+': trống');const q=d.querySelector('input[type=search]');if(q){const c=d.querySelector('.count').textContent;q.value='zzqx';q.dispatchEvent(new Event('input'));if(!d.querySelector('.count').textContent.startsWith('0 '))out.push(p.id+': tìm kiếm không lọc');q.value='';q.dispatchEvent(new Event('input'));if(d.querySelector('.count').textContent!=c)out.push(p.id+': xoá tìm kiếm không trả lại danh sách')}if(b.scrollWidth>b.clientWidth+1)out.push(p.id+': tràn ngang');if(/undefined|\[object|NaN/.test(d.innerText))out.push(p.id+': có undefined/NaN');d.querySelectorAll('a[href^="#"]').forEach(a=>{if(!$(a.hash.slice(1)))out.push(p.id+': link hỏng '+a.hash)});d.close()}catch(e){out.push(p.id+': '+e.message)}}document.querySelectorAll('.art svg').forEach(s=>{const r=s.getBoundingClientRect();s.querySelectorAll('text').forEach(t=>{const b=t.getBoundingClientRect();if(b.left<r.left-1||b.right>r.right+1||b.top<r.top-1||b.bottom>r.bottom+1)out.push('chữ SVG tràn khung: '+t.textContent)})});if(document.documentElement.scrollWidth>innerWidth)out.push('trang chính tràn ngang');return {popups:K.popups.length,errors:out}};
+}
+</script>
+</body>
+</html>

@@ -74,7 +74,7 @@ def get(key, work):
         f.extractall(src, filter='data') if hasattr(tarfile, 'data_filter') else f.extractall(src)
     os.remove(tar)
     out = {
-        'key': key, 'name': t['name'], 'repo': t['repo'], 'site': t.get('site'), 'audience': t.get('audience'),
+        'key': key, 'name': t['name'], 'repo': t['repo'], 'site': t.get('site'), 'audience': t.get('audience'), 'demos': t.get('demos'),
         'changelog_space': t.get('changelog_space'), 'version': version(repo, t, commit), 'commit': commit,
         'commit_date': git(repo, 'show', '-s', '--format=%cs', commit),
         'theme_dir': os.path.abspath(os.path.join(src, t.get('theme_dir') or '.')),

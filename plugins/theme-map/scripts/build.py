@@ -5,6 +5,7 @@ Từ chối (mã 1) khi nội dung có số gõ tay, chữ của theme khác, th
 Token dùng trong nội dung: {{n.<khoá trong counts>}}, {{meta.<khoá>}}, {{bp.<tên>}}.
 """
 import html, json, os, re, shutil, sys
+from urllib.parse import urlsplit
 
 W, CF, SF = map(os.path.abspath, sys.argv[1:4])
 D = json.load(open(os.path.join(W, 'data.json')))
@@ -62,6 +63,26 @@ for p in K['popups']:
     p['figure'] = fig.get(p['kind'])
 K['figs'] = [[n, l] for n, l in ((C['sections'], 'sections'), (C['blocks'], 'theme blocks'), (C['section_blocks'], 'section blocks'), (C['snippets'], 'snippets'), (C['js'], 'file JS'), (C['scss'], 'file SCSS')) if n]
 
+# ---------- link demo store ----------
+demos = json.load(open(os.path.join(W, 'source.json'))).get('demos')  # dev khai trong themes.json thì thắng
+if demos is None: demos = K.get('demos')
+if not isinstance(demos, list):
+    err.append('thiếu content.demos: [{"name","url"}], hoặc [] khi theme chưa có demo store')
+    demos = []
+urls = set()
+for d in demos:
+    name, url = (d.get('name'), d.get('url')) if isinstance(d, dict) else (None, None)
+    if not isinstance(name, str) or not name.strip() or not isinstance(url, str):
+        err.append(f'demo phải có name và url: {d}')
+        continue
+    u = urlsplit(url)
+    if u.scheme != 'https' or not u.hostname or re.search(r'\s', url): err.append(f'link demo phải là https đầy đủ: {url}')
+    if u.hostname == 'admin.shopify.com' or u.path.startswith('/admin') or re.search(r'preview_theme_id|preview_key|_ab=|key=', u.query): err.append(f'link demo phải là trang công khai, không phải admin hay preview theme nháp: {url}')
+    if url in urls: err.append(f'link demo trùng: {url}')
+    urls.add(url)
+K.pop('demos', None)
+esc = lambda s: html.escape(s, quote=True)
+
 # ---------- giao diện ----------
 KEYS = ('bg', 'ink', 'card', 'line', 'soft', 'hot', 'onhot', 'hotink')
 def lum(h):
@@ -91,7 +112,9 @@ v = ''.join(f"--{k}:light-dark({col['light'][k]},{col['dark'][k]});" for k in KE
 v += f"--fd:{F['display']};--fb:{F['body']};--fw:{F.get('weight', 500)};--r:{S.get('radius', 14)}px;--rs:{S.get('radius_small', 10)}px;--rp:{S.get('radius_pill', 999)}px"
 links = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link href="%s" rel="stylesheet">' % html.escape(F['url']) if F.get('url') else ''
 title = f"Theme {M['name']} Version {M['version']}"
-sub = {'TITLE': title, 'SEARCH': html.escape(K['search']), 'FONT_LINKS': links, 'VARS': v, 'CSS': S.get('css', ''), 'HERO': S.get('hero', 'split'),
+nav = ''.join(f'<a href="{esc(d["url"])}" target="_blank" rel="noopener">{esc(d["name"])} <span aria-hidden="true">↗</span></a>' for d in demos)
+nav = f'<nav class="demos" aria-label="Demo store"><div class="wrap"><b>Demo store</b>{nav}</div></nav>' if demos else ''
+sub = {'DEMOS': nav, 'TITLE': title, 'SEARCH': html.escape(K['search']), 'FONT_LINKS': links, 'VARS': v, 'CSS': S.get('css', ''), 'HERO': S.get('hero', 'split'),
        'VERSION': M['version'], 'FOR': K['for'], 'LEAD': K['lead'], 'ART': S.get('art', ''), 'REPO': M['repo'], 'COMMIT': M['commit'][:8], 'DATE': M['commit_date'],
        'CONTENT': json.dumps(K, ensure_ascii=False).replace('</', '<\\/')}
 page = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'template', 'index.html')).read()
@@ -100,4 +123,4 @@ out = os.path.join(W, 'out')
 os.makedirs(out, exist_ok=True)
 open(os.path.join(out, 'index.html'), 'w').write(page)
 shutil.copy(os.path.join(W, 'data.json'), out)
-print(f'OK {title}: {len(K["popups"])} popup, {len(page) // 1024} KB html -> {out}')
+print(f'OK {title}: {len(K["popups"])} popup, {len(demos)} link demo, {len(page) // 1024} KB html -> {out}')

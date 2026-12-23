@@ -87,10 +87,17 @@ tr.hd td{font-weight:600;color:var(--hotink);padding-top:12px}tr.pg td{color:var
 .legend{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px;margin:14px 0}
 footer{background:var(--ink);color:var(--bg)}footer p{margin:0;font-size:14px}
 @media(max-width:600px){dialog.pop{width:100vw;max-height:100dvh;height:100dvh;border-radius:0}table{font-size:13px}}
+.demos{background:var(--card);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.demos .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.demos b{font-size:14px;margin-right:4px}
+.demos a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:var(--rp);background:var(--bg);color:var(--hotink);font-size:14px;font-weight:600;text-decoration:none}
+.demos a:hover{border-color:var(--hot)}.demos a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.demos+.hero{padding-top:clamp(24px,3vw,40px)}
 %%CSS%%
 </style>
 </head>
 <body>
+%%DEMOS%%
 <header class="band hero hero-%%HERO%%"><div class="wrap hero-in">
 <div><span class="ver">Version %%VERSION%%</span><h1>%%TITLE%%</h1><p class="for">%%FOR%%</p><div class="lead">%%LEAD%%</div><div class="figs" id="figs"></div></div>
 <div class="art">%%ART%%</div>

@@ -54,6 +54,17 @@ Rồi suy luận: câu chữ nào nên sửa, rủi ro cho merchant, tính năng
 
 `site` là null thì không có popup marketing. Lấy tệp khách hàng từ `audience`, `specs/`, README.
 
+### 3b. Link demo store (bắt buộc)
+
+Đầu trang luôn có thanh "Demo store", mỗi preset một link mở tab mới. `build.py` tự vẽ từ dữ liệu, không tự viết link này vào `lead` hay popup.
+
+1. `source.json` có `demos` (dev khai trong `themes.json`): dùng đúng danh sách đó, không cần khai lại trong content.
+2. Không có: lấy link "View demo store" của từng preset trên trang theme ở themes.shopify.com, trên `site`, hoặc trên foxecom.com. Ghi vào `demos` của `content/<theme>.json`, preset mặc định đứng đầu. Ưu tiên địa chỉ store thật; không lấy được thì dùng trang preview của Theme Store. Không đoán địa chỉ từ tên theme.
+3. Mở từng link (`curl -sIL` hoặc browser): phải tải được, đúng theme, không phải trang nhập mật khẩu. Link hỏng thì bỏ ra và báo; riêng link dev khai thì giữ nguyên và báo. Không kiểm tra được (mạng chặn) thì ghi rõ ở mục 6 của báo cáo.
+4. Không tìm thấy link nào: để `"demos": []`, thanh sẽ ẩn, và hỏi dev link trong báo cáo.
+
+Chỉ dùng link công khai, không dùng link admin hay `preview_theme_id`.
+
 ### 4. Giao diện (`styles/<theme>.json`)
 
 Chưa có thì tạo. Xuất phát từ tệp khách hàng và mục tiêu của theme, không từ trang của theme khác: màu, font, độ bo góc, kiểu ô, hình mở đầu phải gợi đúng ngành đó. Đọc `styles/` của các theme khác chỉ để tránh trùng. Font và màu mặc định của chính theme được ưu tiên hơn lời khuyên chung về thiết kế. Không rõ tệp khách hàng thì ghi câu hỏi vào báo cáo, dùng hướng trung tính.
@@ -74,6 +85,7 @@ Chưa có thì tạo. Xuất phát từ tệp khách hàng và mục tiêu của
 ```
 {"search": "2-3 câu mô tả trang, để tìm kiếm",
  "for": "một câu: theme dành cho ai",
+ "demos": [{"name": "tên preset", "url": "https://…"}],     // bước 3b
  "lead": "html ngắn: theme được dựng thế nào",
  "dirs": {"sections": "vai trò", "blocks": …, "src/js": …},     // vai trò, html. Số file có sẵn cho sections, blocks, snippets, templates, layout, config, locales, listings, src/js, src/scss; thư mục khác (docs, specs…) vẫn khai được, cột số file để trống
  "popups": [{"id","kind","title","sub","lead","before","after"}],  // thứ tự này là thứ tự ô
@@ -125,7 +137,7 @@ Không có công cụ publish hoặc bị từ chối: không tìm đường kh�
 
 Bạn không hỏi dev giữa chừng được, nên câu hỏi để ở đây. Ngắn, theo thứ tự:
 
-1. Link, tiêu đề, commit, tạo mới hay cập nhật, có pull được không.
+1. Link, tiêu đề, commit, tạo mới hay cập nhật, có pull được không. Các link demo store trên đầu trang và nguồn của chúng.
 2. Hướng giao diện đã chọn và lý do, một câu.
 3. Marketing: số mục theo trạng thái, đúng như trang hiển thị, và các mục lệch.
 4. Điều bất thường trong code, kèm file và dòng.

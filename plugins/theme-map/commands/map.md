@@ -13,4 +13,4 @@ Script: `${CLAUDE_PLUGIN_ROOT}/scripts`. Dữ liệu: `~/Documents/FoxEcom/theme
 
 Không truyền `model`: definition của agent đã đặt. Agent trả về mà chưa publish được (nó nêu đường dẫn `out/`), thì chính bạn publish hai file `index.html` và `data.json` trong đó: theme đã có trong `published.json` thì cập nhật đúng slug đó, chưa có thì tạo mới, để riêng tư. Sau đó chạy `source.py record <theme> <workdir> <slug> <url>`.
 
-Khi agent xong, chuyển cho dev: link, version, điều bất thường, gợi ý. Agent có câu hỏi thì hỏi dev, rồi gửi câu trả lời cho đúng agent đó bằng SendMessage để nó sửa tiếp. Báo số chỉ lấy từ báo cáo của agent, không tự đếm.
+Khi agent xong, chuyển cho dev: link, version, link demo store, điều bất thường, gợi ý. Agent có câu hỏi thì hỏi dev, rồi gửi câu trả lời cho đúng agent đó bằng SendMessage để nó sửa tiếp. Báo số chỉ lấy từ báo cáo của agent, không tự đếm.
